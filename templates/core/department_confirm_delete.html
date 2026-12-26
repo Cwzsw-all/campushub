@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}删除院系 · CampusHub{% endblock %}
+
+{% block content %}
+<h2>确认删除院系</h2>
+<p>准备删除：{{ department.code }} - {{ department.name }}</p>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">确认删除</button>
+    <a href="{% url 'core:department_list' %}">取消</a>
+</form>
+{% endblock %}

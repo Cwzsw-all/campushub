@@ -1,0 +1,4 @@
+Django==5.2.17
+Pillow==13.0.0
+# 可选：仅在使用 MySQL 时安装
+# mysqlclient==2.2.7

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}用户列表 · CampusHub{% endblock %}
+
+{% block content %}
+<h2>用户列表</h2>
+
+<form method="get" action="{% url 'accounts:user_list' %}">
+    <label for="keyword">按用户名搜索：</label>
+    <input type="text" id="keyword" name="keyword" value="{{ keyword }}">
+    <label for="dept">按院系：</label>
+    <select id="dept" name="dept">
+        <option value="">全部院系</option>
+        {% for department in departments %}
+        <option value="{{ department.code }}" {% if dept_code == department.code %}selected{% endif %}>{{ department.code }} - {{ department.name }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit">筛选</button>
+    {% if user.is_staff or user.is_superuser %}
+    <a href="{% url 'accounts:user_create' %}">新增用户</a>
+    {% endif %}
+</form>
+
+<table border="1" cellpadding="6" cellspacing="0">
+    <tr>
+        <th>用户名</th>
+        <th>姓名</th>
+        <th>学号/工号</th>
+        <th>所属院系</th>
+        <th>状态</th>
+        <th>操作</th>
+    </tr>
+    {% for profile in profiles %}
+    <tr>
+        <td><a href="{% url 'accounts:user_detail' profile.user_id %}">{{ profile.user.username }}</a></td>
+        <td>{{ profile.user.first_name }}</td>
+        <td>{{ profile.number }}</td>
+        <td>{{ profile.department.name }}</td>
+        <td>{% if profile.user.is_active %}启用{% else %}停用{% endif %}</td>
+        <td><a href="{% url 'accounts:user_detail' profile.user_id %}">查看</a></td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6">没有找到用户资料。</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

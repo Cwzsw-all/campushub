@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}院系详情 · CampusHub{% endblock %}
+
+{% block content %}
+<h2>院系详情</h2>
+<p>编号：{{ department.code }}</p>
+<p>名称：{{ department.name }}</p>
+<p>状态：{% if department.is_active %}启用{% else %}停用{% endif %}</p>
+<p>创建时间：{{ department.created_at }}</p>
+<p>
+    {% if user.is_staff or user.is_superuser %}
+    <a href="{% url 'core:department_edit' department.id %}">编辑</a>
+    <a href="{% url 'core:department_delete' department.id %}">删除…</a>
+    {% endif %}
+</p>
+<p><a href="{% url 'core:department_list' %}">返回院系列表</a></p>
+{% endblock %}

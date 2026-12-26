@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}用户详情 · CampusHub{% endblock %}
+
+{% block content %}
+<h2>用户详情</h2>
+<p>用户名：{{ profile.user.username }}</p>
+<p>姓名：{{ profile.user.first_name }}</p>
+<p>学号/工号：{{ profile.number }}</p>
+<p>所属院系：{{ profile.department.code }} - {{ profile.department.name }}</p>
+<p>状态：{% if profile.user.is_active %}启用{% else %}停用{% endif %}</p>
+
+{% if user.is_staff or user.is_superuser %}
+<form method="post" action="{% url 'accounts:user_status' profile.user_id %}">
+    {% csrf_token %}
+    {% if profile.user.is_active %}
+        <button type="submit">停用账号</button>
+    {% else %}
+        <button type="submit">恢复账号</button>
+    {% endif %}
+</form>
+{% endif %}
+
+<p>
+    {% if user.is_staff or user.is_superuser %}
+    <a href="{% url 'accounts:user_edit' profile.user_id %}">编辑资料</a>
+    {% endif %}
+    <a href="{% url 'accounts:user_list' %}">返回用户列表</a>
+</p>
+{% endblock %}

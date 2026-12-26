@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}访客登记 · CampusHub{% endblock %}
+
+{% block content %}
+<h2>访客登记</h2>
+<form method="post" action="{% url 'core:visitor_register' %}">
+    {% csrf_token %}
+    <label for="visitor_name">访客姓名：</label>
+    <input type="text" id="visitor_name" name="visitor_name" required>
+    <button type="submit">登记</button>
+</form>
+<h3>已登记访客</h3>
+<ul>
+    {% for name in visitor_names %}
+    <li>{{ name }}</li>
+    {% empty %}
+    <li>暂无访客记录</li>
+    {% endfor %}
+</ul>
+{% endblock %}

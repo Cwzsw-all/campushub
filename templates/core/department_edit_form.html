@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}编辑院系 · CampusHub{% endblock %}
+
+{% block content %}
+<h2>编辑院系：{{ department.code }}</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">保存</button>
+    <a href="{% url 'core:department_detail' department.id %}">取消</a>
+</form>
+<p><a href="{% url 'core:department_list' %}">返回院系列表</a></p>
+{% endblock %}

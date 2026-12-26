@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CampusHub{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body>
+    <!-- 顶部工具栏 -->
+    <div class="topbar">
+        <div class="container">
+            <span class="topbar-left"></span>
+            <span class="topbar-right">
+                {% if user.is_authenticated %}
+                    欢迎，{{ user.username }}（{{ user.get_full_name|default:"未命名" }}）
+                    · <a href="{% url 'suggestions:my_suggestions' %}">我的建议</a>
+                    · <form method="post" action="{% url 'logout' %}" style="display:inline;">{% csrf_token %}<button type="submit" style="background:none;border:none;color:#fff;cursor:pointer;font:inherit;margin-left:4px;padding:0;">退出</button></form>
+                {% else %}
+                    <a href="{% url 'login' %}">登录</a>
+                {% endif %}
+            </span>
+        </div>
+    </div>
+
+    <!-- 主导航 -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="logo">
+                <span class="logo-circle">CH</span>
+                <div class="logo-text">
+                    <h1>CampusHub</h1>
+                    <span>校园服务平台</span>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <a href="{% url 'core:home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">首页</a>
+                <a href="{% url 'core:about' %}">关于</a>
+                <a href="{% url 'core:department_list' %}">院系</a>
+                <a href="{% url 'accounts:user_list' %}">用户</a>
+                <a href="{% url 'suggestions:suggestion_list' %}">建议板</a>
+                <a href="{% url 'campusview:photo_list' %}">校园视角</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% include 'includes/_footer.html' %}
+</body>
+</html>

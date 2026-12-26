@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %}首页 · CampusHub{% endblock %}
+
+{% block content %}
+<!-- Hero 横幅 -->
+<section class="hero">
+    <div class="hero-bg">
+        <!-- 图片占位区：后续替换为真实大图 -->
+        <div class="hero-placeholder">[ 校园主图占位 · 后续替换 ]</div>
+    </div>
+    <div class="hero-overlay">
+        <h2>CampusHub 校园服务建议板</h2>
+        <p>汇聚师生声音，共建美好校园</p>
+        <div class="hero-buttons">
+            <a href="{% url 'suggestions:suggestion_list' %}" class="btn btn-primary">浏览建议</a>
+            <a href="{% url 'suggestions:suggestion_create' %}" class="btn btn-outline">提交建议</a>
+        </div>
+    </div>
+</section>
+
+<!-- 快捷入口 -->
+<section class="quick-links">
+    <div class="ql-item">
+        <div class="ql-icon">[图]</div>
+        <a href="{% url 'core:department_list' %}">院系</a>
+    </div>
+    <div class="ql-item">
+        <div class="ql-icon">[图]</div>
+        <a href="{% url 'accounts:user_list' %}">师生名录</a>
+    </div>
+    <div class="ql-item">
+        <div class="ql-icon">[图]</div>
+        <a href="{% url 'suggestions:suggestion_list' %}">建议板</a>
+    </div>
+    <div class="ql-item">
+        <div class="ql-icon">[图]</div>
+        <a href="{% url 'campusview:photo_list' %}">校园视角</a>
+    </div>
+</section>
+
+<!-- 期刊/资讯区（图片占位） -->
+<section class="magazines">
+    <h3 class="section-title">校园资讯 <span>Campus News</span></h3>
+    <div class="mag-grid">
+        <div class="mag-card">
+            <div class="mag-cover">[封面占位]</div>
+            <div class="mag-info">
+                <h4>资讯标题 A</h4>
+                <p class="mag-meta">2026.11 · 待补充</p>
+            </div>
+        </div>
+        <div class="mag-card">
+            <div class="mag-cover">[封面占位]</div>
+            <div class="mag-info">
+                <h4>资讯标题 B</h4>
+                <p class="mag-meta">2026.11 · 待补充</p>
+            </div>
+        </div>
+        <div class="mag-card">
+            <div class="mag-cover">[封面占位]</div>
+            <div class="mag-info">
+                <h4>资讯标题 C</h4>
+                <p class="mag-meta">2026.11 · 待补充</p>
+            </div>
+        </div>
+        <div class="mag-card">
+            <div class="mag-cover">[封面占位]</div>
+            <div class="mag-info">
+                <h4>资讯标题 D</h4>
+                <p class="mag-meta">2026.11 · 待补充</p>
+            </div>
+        </div>
+        <div class="mag-card">
+            <div class="mag-cover">[封面占位]</div>
+            <div class="mag-info">
+                <h4>资讯标题 E</h4>
+                <p class="mag-meta">2026.11 · 待补充</p>
+            </div>
+        </div>
+        <div class="mag-card">
+            <div class="mag-cover">[封面占位]</div>
+            <div class="mag-info">
+                <h4>资讯标题 F</h4>
+                <p class="mag-meta">2026.11 · 待补充</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}发布照片 · 校园视角{% endblock %}
+
+{% block content %}
+<p class="back-link"><a href="{% url 'campusview:photo_list' %}">← 返回校园视角</a></p>
+
+<h2 class="page-title">发布校园照片</h2>
+
+{% if form.errors %}
+<div class="error">请检查表单：{{ form.errors }}</div>
+{% endif %}
+
+<form method="post" enctype="multipart/form-data" style="max-width:640px;">
+    {% csrf_token %}
+    <p>
+        <label>选择照片：</label><br>
+        {{ form.image }}
+    </p>
+    <p>
+        <label>照片说明：</label><br>
+        {{ form.caption }}
+    </p>
+    <p style="margin-left:100px;">
+        <button type="submit" class="btn btn-primary">发布</button>
+        <a href="{% url 'campusview:photo_list' %}">取消</a>
+    </p>
+</form>
+{% endblock %}

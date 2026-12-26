@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}无权访问 · CampusHub{% endblock %}
+
+{% block content %}
+<h2 class="page-title">无权访问</h2>
+<div class="empty-box">
+    <p style="font-size:16px;color:#333;">只有管理员账号可以新增、编辑或删除院系与用户。</p>
+    <p>如需操作，请使用管理员账号登录。</p>
+    <p>
+        <a href="{% url 'core:home' %}">返回首页</a>
+        ·
+        <a href="{% url 'login' %}">切换账号登录</a>
+    </p>
+</div>
+{% endblock %}

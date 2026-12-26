@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}提交建议 · CampusHub{% endblock %}
+
+{% block content %}
+<h2 class="page-title">提交校园建议</h2>
+
+{% if form.errors %}
+<div class="error">
+    {% for field, errors in form.errors.items %}
+        {{ field }}: {{ errors }}
+    {% endfor %}
+</div>
+{% endif %}
+
+<form method="post" style="max-width:640px;">
+    {% csrf_token %}
+    <p>
+        <label>标题：</label><br>
+        {{ form.title }}
+    </p>
+    <p>
+        <label>内容：</label><br>
+        {{ form.content }}
+    </p>
+    <p style="margin-left:100px;">
+        <button type="submit" class="btn btn-primary">提交建议</button>
+        <a href="{% url 'suggestions:suggestion_list' %}">取消</a>
+    </p>
+</form>
+{% endblock %}

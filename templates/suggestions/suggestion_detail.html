@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ suggestion.title }} · 建议详情{% endblock %}
+
+{% block content %}
+<p class="back-link"><a href="{% url 'suggestions:suggestion_list' %}">← 返回建议板</a></p>
+
+<div class="suggestion-detail">
+    <h2>{{ suggestion.title }} <span class="badge {{ suggestion.status }}">{{ suggestion.get_status_display }}</span></h2>
+    <div class="suggestion-meta">
+        提交者：{{ suggestion.submitter.username }}
+        {% if suggestion.submitter.first_name %}（{{ suggestion.submitter.first_name }}）{% endif %}
+        · 提交时间：{{ suggestion.created_at|date:"Y-m-d H:i" }}
+        {% if suggestion.department %}· 所属院系：{{ suggestion.department.code }}{% endif %}
+        · 最后更新：{{ suggestion.updated_at|date:"Y-m-d H:i" }}
+    </div>
+    <div class="content">{{ suggestion.content|linebreaksbr }}</div>
+
+    {% if suggestion.status == 'done' and suggestion.result %}
+    <div class="result-box">
+        <strong>处理结果：</strong>{{ suggestion.result|linebreaksbr }}
+    </div>
+    {% endif %}
+</div>
+
+<!-- 管理员工具条 -->
+{% if is_manager and can_change %}
+<div class="manager-toolbar">
+    <h4>办理操作</h4>
+    <form method="post" action="{% url 'suggestions:suggestion_status_change' suggestion.pk %}">
+        {% csrf_token %}
+        <p>
+            下一步：
+            {% for ns in next_statuses %}
+            <label><input type="radio" name="new_status" value="{{ ns }}" required> {% if ns == 'processing' %}处理中{% elif ns == 'done' %}已办结{% else %}{{ ns }}{% endif %}</label>
+            {% endfor %}
+        </p>
+        {% if 'done' in next_statuses %}
+        <p>
+            <label>处理结果：</label><br>
+            <textarea name="result" required rows="3" placeholder="办结必须填写处理结果…"></textarea>
+        </p>
+        {% endif %}
+        <p>
+            <label>备注：</label>
+            <input type="text" name="remark" placeholder="可选">
+        </p>
+        <button type="submit" class="btn btn-primary">确认办理</button>
+    </form>
+</div>
+{% endif %}
+
+<!-- 评论区 -->
+<div class="comments">
+    <h3 class="page-title" style="font-size:20px;">留言区（{{ suggestion.comments.count }}）</h3>
+
+    {% for c in suggestion.comments.all %}
+    <div class="comment-item">
+        <div class="comment-meta">{{ c.author.username }} · {{ c.created_at|date:"Y-m-d H:i" }}</div>
+        <p class="comment-content">{{ c.content|linebreaksbr }}</p>
+    </div>
+    {% empty %}
+    <p style="color:#999;font-size:14px;">暂无留言，来发表第一条吧！</p>
+    {% endfor %}
+
+    {% if user.is_authenticated %}
+    <div class="comment-form">
+        <form method="post" action="{% url 'suggestions:comment_create' suggestion.pk %}">
+            {% csrf_token %}
+            {{ comment_form.content.label_tag }}
+            {{ comment_form.content }}
+            <button type="submit" class="btn btn-primary">发表留言</button>
+        </form>
+    </div>
+    {% else %}
+    <p><a href="{% url 'login' %}">登录</a> 后才能留言。</p>
+    {% endif %}
+</div>
+
+<!-- 操作历史 -->
+<div class="action-history">
+    <h4>办理历史</h4>
+    {% for a in suggestion.actions.all %}
+    <div class="action-item">
+        <strong>{{ a.operator|default:"系统" }}</strong>
+        · {{ a.created_at|date:"Y-m-d H:i" }}
+        {% if a.old_status %}
+            · {{ a.old_status }} → {{ a.new_status }}
+        {% else %}
+            · {{ a.new_status }}
+        {% endif %}
+        {% if a.remark %} · {{ a.remark }}{% endif %}
+    </div>
+    {% empty %}
+    <div class="action-item">暂无操作记录</div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}校园照片 · CampusHub{% endblock %}
+
+{% block content %}
+<p class="back-link"><a href="{% url 'campusview:photo_list' %}">← 返回校园视角</a></p>
+
+<div class="photo-detail">
+    <img class="photo-full" src="{{ photo.image.url }}" alt="{{ photo.caption|default:'校园照片' }}">
+    <div class="photo-detail-info">
+        <p class="photo-caption">{{ photo.caption|default:"（无说明）" }}</p>
+        <p class="photo-meta">
+            {{ photo.uploader.username }}
+            {% if photo.uploader.first_name %}（{{ photo.uploader.first_name }}）{% endif %}
+            · {{ photo.created_at|date:"Y-m-d H:i" }}
+        </p>
+    </div>
+</div>
+
+<div class="comments">
+    <h3 class="page-title" style="font-size:20px;">评论（{{ photo.comments.count }}）</h3>
+
+    {% for c in photo.comments.all %}
+    <div class="comment-item">
+        <div class="comment-meta">{{ c.author.username }} · {{ c.created_at|date:"Y-m-d H:i" }}</div>
+        <p class="comment-content">{{ c.content|linebreaksbr }}</p>
+    </div>
+    {% empty %}
+    <p style="color:#999;font-size:14px;">还没有评论，来说两句吧！</p>
+    {% endfor %}
+
+    {% if user.is_authenticated %}
+    <div class="comment-form">
+        <form method="post" action="{% url 'campusview:comment_create' photo.pk %}">
+            {% csrf_token %}
+            {{ comment_form.content.label_tag }}
+            {{ comment_form.content }}
+            <button type="submit" class="btn btn-primary">发表评论</button>
+        </form>
+    </div>
+    {% else %}
+    <p><a href="{% url 'login' %}">登录</a> 后才能评论。</p>
+    {% endif %}
+</div>
+{% endblock %}
